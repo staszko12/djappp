@@ -81,6 +81,23 @@ export default function Home() {
               >
                 Sign in with Spotify
               </Button>
+              <div className="relative w-full">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t" />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-background px-2 text-muted-foreground bg-white dark:bg-gray-950">
+                    Or continue with
+                  </span>
+                </div>
+              </div>
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => signIn("github")}
+              >
+                GitHub
+              </Button>
             </div>
           ) : (
             <div className="space-y-6">

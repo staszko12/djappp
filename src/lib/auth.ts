@@ -1,5 +1,6 @@
 import { NextAuthOptions } from "next-auth"
 import SpotifyProvider from "next-auth/providers/spotify"
+import GithubProvider from "next-auth/providers/github"
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -11,6 +12,10 @@ export const authOptions: NextAuthOptions = {
           scope: "user-read-email playlist-read-private user-read-playback-state user-modify-playback-state",
         },
       },
+    }),
+    GithubProvider({
+      clientId: process.env.GITHUB_ID ?? "",
+      clientSecret: process.env.GITHUB_SECRET ?? "",
     }),
   ],
   callbacks: {
